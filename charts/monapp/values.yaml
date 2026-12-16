@@ -1,0 +1,102 @@
+
+# Default values for monapp.
+# This is a YAML-formatted file.
+# Declare variables to be passed into your templates.
+
+# Nombre de replicas par défaut
+replicaCount: 2
+
+# Configuration de l'image Docker
+image:
+  repository: nginx
+  pullPolicy: IfNotPresent
+  tag: "1.27"
+
+# Secrets et noms personnalisés
+imagePullSecrets: []
+nameOverride: ""
+fullnameOverride: ""
+
+# Configuration du ServiceAccount
+serviceAccount:
+  create: true
+  automount: true
+  annotations: {}
+  name: ""
+
+# Annotations et labels
+podAnnotations: {}
+podLabels: {}
+
+podSecurityContext: {}
+
+securityContext: {}
+
+# Configuration du Service Kubernetes
+service:
+  type: ClusterIP
+  port: 80
+
+# Configuration Ingress
+ingress:
+  enabled: false
+  className: ""
+  annotations: {}
+  hosts:
+    - host: chart-example.local
+      paths:
+        - path: /
+          pathType: ImplementationSpecific
+  tls: []
+
+# Configuration HTTPRoute
+httpRoute:
+  enabled: false
+  annotations: {}
+  parentRefs:
+    - name: gateway
+      sectionName: http
+  hostnames:
+    - chart-example.local
+  rules:
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /headers
+
+# Ressources CPU et mémoire
+resources:
+  requests:
+    cpu: 100m
+    memory: 64Mi
+
+# Vérification de disponibilité de l'application
+livenessProbe:
+  httpGet:
+    path: /
+    port: http
+
+readinessProbe:
+  httpGet:
+    path: /
+    port: http
+
+# Configuration Autoscaling
+autoscaling:
+  enabled: false
+  minReplicas: 1
+  maxReplicas: 100
+  targetCPUUtilizationPercentage: 80
+
+# Volumes
+volumes: []
+
+# Montage des volumes
+volumeMounts: []
+
+# Sélection des Nodes
+nodeSelector: {}
+
+tolerations: []
+
+affinity: {}
